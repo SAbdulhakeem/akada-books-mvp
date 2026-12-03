@@ -60,7 +60,7 @@
     .consent-box { background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 8px; padding: 1.1rem; margin-top: 0.75rem; }
     .privacy-box { background: #F1F5F9; border-left: 4px solid var(--navy); padding: 1rem 1.25rem; border-radius: 6px; font-size: 0.92rem; }
     .input-group { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
-    .input-group input[type="text"], .input-group input[type="tel"] { flex: 1; min-width: 200px; padding: 0.65rem; border: 1px solid #CBD5E1; border-radius: 6px; }
+    .input-group input[type="text"], .input-group input[type="email"] { flex: 1; min-width: 200px; padding: 0.65rem; border: 1px solid #CBD5E1; border-radius: 6px; }
     footer { text-align: center; color: var(--muted); font-size: 0.88rem; padding: 1.5rem 1rem 4rem; }
     .float-wa { position: fixed; bottom: 20px; right: 20px; background: var(--whatsapp); color: #fff; padding: 0.85rem 1.25rem; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35); z-index: 99; }
   </style>
@@ -72,6 +72,7 @@
   <p>Opposite University of Ibadan Main Gate, Agbowo. 100% Publisher-Authentic Lecturer Reading-List Textbooks with Live Stock Tracking and Local Delivery by Kabir across UI Hostels, Agbowo, Bodija &amp; Samonda.</p>
   <div class="badge-row">
     <span class="badge">Live Stock Availability</span>
+    <span class="badge">1-Click Pre-Filled Order Form</span>
     <span class="badge">Zero-Piracy Guarantee (Copyright Act 2022)</span>
     <span class="badge">NDPA 2023 Privacy Compliant</span>
   </div>
@@ -83,10 +84,10 @@
 </header>
 
 <main>
-  <!-- 1. LIVE CATALOG (12 TITLES, 5 COPIES EACH SYNCED FROM GOOGLE SHEETS) -->
+  <!-- 1. LIVE CATALOG (12 TITLES, 5 COPIES EACH, AUTO-PREFILL ORDER BUTTONS) -->
   <section id="catalog">
     <h2>1. Lecturer-Verified UI Textbook Catalog (Live Stock)</h2>
-    <p class="section-sub">Stock counts update automatically from Akada Books' live order sheet (5 copies stocked per title). Titles marked <strong>Out of Stock</strong> lock automatically until restocked from our Lagos distributors.</p>
+    <p class="section-sub">Stock counts update automatically from Akada Books' live order sheet (5 copies stocked per title). Click <strong>Order This Book</strong> on any card to open the 4-field form with your chosen textbook already pre-selected.</p>
 
     <div class="sync-bar">
       <span id="syncStatus">Checking live inventory from Akada Books sheet...</span>
@@ -111,19 +112,19 @@
   <!-- 2. GOOGLE FORM (4 FIELDS ONLY) + WHATSAPP CLICK-TO-CHAT CONFIRMATION -->
   <section id="order-form">
     <h2>2. Fast Order Form (4 Fields Only) &amp; WhatsApp Confirmation</h2>
-    <p class="section-sub">Ordering takes under 60 seconds. We collect strictly <strong>4 details</strong> so your personal information stays minimal and secure.</p>
+    <p class="section-sub">Ordering takes under 60 seconds. Click any book above to pre-fill your title automatically, or open the blank form below.</p>
 
     <div class="order-box">
       <div style="flex:1; min-width:260px;">
         <strong style="color:#1B4965; font-size:1.05rem;">Step 1: Submit the Akada Books Quick Order Form</strong>
         <ul class="steps-list">
-          <li>&bull; <strong>Fields collected:</strong> Full Name, WhatsApp Phone Number, Book Title, and Delivery Area only.</li>
+          <li>&bull; <strong>Fields collected:</strong> Full Name, WhatsApp Phone Number, Book Title (auto-filled when clicked from catalog), and Delivery Area.</li>
           <li>&bull; <strong>Automatic stock deduction:</strong> Submitting immediately reserves 1 copy and emails an alert to the shop.</li>
           <li>&bull; <strong>Delivery coverage:</strong> UI On-Campus Hostels, Agbowo, Bodija, Samonda, or Shop Pickup.</li>
         </ul>
       </div>
       <div>
-        <a href="https://forms.gle/ZEPXKhiP4SyCBRBP8" target="_blank" rel="noopener" class="btn btn-primary">Open Quick Order Form &rarr;</a>
+        <a href="https://forms.gle/ZEPXKhiP4SyCBRBP8" target="_blank" rel="noopener" class="btn btn-primary">Open Blank Order Form &rarr;</a>
       </div>
     </div>
 
@@ -136,7 +137,7 @@
     </div>
   </section>
 
-  <!-- 3. NEWSLETTER SIGN-UP WITH EXPLICIT CONSENT LINE (SAVES TO GOOGLE SHEET + EMAIL ALERT) -->
+  <!-- 3. NEWSLETTER SIGN-UP WITH EXPLICIT CONSENT LINE (SAVES TO GOOGLE SHEET + DUAL EMAILS + 1-CLICK UNSUB) -->
   <section id="newsletter">
     <h2>3. Semester Reading-List Alerts &amp; Book Club Newsletter</h2>
     <p class="section-sub">Receive early alerts when lecturer reading lists arrive, out-of-stock books are restocked, or Akada Book Club &amp; author readings are announced.</p>
@@ -144,11 +145,11 @@
       <form onsubmit="handleNewsletter(event)">
         <div class="input-group">
           <input type="text" id="nlName" placeholder="Your First Name" required />
-          <input type="email" id="nlContact" placeholder="Your Email Address (for alerts & unsubscribe link)" required />
+          <input type="email" id="nlContact" placeholder="Your Email Address (for alerts &amp; unsubscribe link)" required />
         </div>
         <label style="display:flex; align-items:flex-start; gap:0.55rem; margin-top:0.85rem; font-size:0.9rem; cursor:pointer;">
           <input type="checkbox" id="nlConsent" required style="margin-top:4px;" />
-          <span><strong>Consent Line (NDPA 2023):</strong> I give my consent for Akada Books to store my contact details solely to send semester reading-list alerts and shop updates. I know I can opt out anytime by replying "STOP".</span>
+          <span><strong>Consent Line (NDPA 2023):</strong> I give my consent for Akada Books to store my contact details solely to send semester reading-list alerts and shop updates. I know I can opt out anytime with 1 click or by replying "STOP".</span>
         </label>
         <div style="margin-top:0.9rem;">
           <button type="submit" id="nlSubmitBtn" class="btn btn-primary">Subscribe with Consent</button>
@@ -162,7 +163,7 @@
   <section id="privacy">
     <h2>4. Short Privacy &amp; Responsible-Use Note</h2>
     <div class="privacy-box">
-      <p><strong>Your Privacy (NDPA 2023):</strong> Akada Books collects only the minimum details needed to fulfill your order (name, phone number, book title, and delivery area). Your contact information is stored in our password-protected Google Sheet on the shop laptop and dedicated orders phone, accessible only to Sade and Ngozi. We never sell or share customer phone numbers, we send alerts only if you tick the consent box, and you can message us "DELETE MY DATA" on WhatsApp at any time to remove your record.</p>
+      <p><strong>Your Privacy (NDPA 2023):</strong> Akada Books collects only the minimum details needed to fulfill your order (name, phone number, book title, and delivery area). Your contact information is stored in our password-protected Google Sheet on the shop laptop and dedicated orders phone, accessible only to Sade and Ngozi. We never sell or share customer phone numbers, we send alerts only if you tick the consent box, and you can unsubscribe with 1 click or message us "DELETE MY DATA" on WhatsApp at any time to remove your record.</p>
       <p style="margin-top:0.5rem;"><strong>Zero Piracy (Nigerian Copyright Act 2022):</strong> Akada Books stocks exclusively original, publisher-accredited textbooks and never sells, prints, or links to pirated books or WhatsApp PDFs.</p>
     </div>
   </section>
@@ -176,7 +177,7 @@
 
 <script>
   const WHATSAPP_NUMBER = "2348077017401";
-  const ORDER_FORM_URL = "https://forms.gle/ZEPXKhiP4SyCBRBP8";
+  const FORM_PREFILL_BASE = "https://docs.google.com/forms/d/e/1FAIpQLScS1-Ljm6CEbnbTrSoK9ZGKdupQA-wqxnkYfT9cddUqMyu79A/viewform?usp=pp_url&entry.1691269225=";
   const API_URL = "https://script.google.com/macros/s/AKfycbz4i5K7IMx0BWdu_SCXJZfiU5OQKV77YIS5f9gdoMVr466O-kGGLvuLdLz0QcX1jfggtw/exec";
 
   let books = [
@@ -194,25 +195,36 @@
     { title: "Exam Sprint Bundle (Any 1 Core Textbook + 20-Page Print Credit + Highlighter Set)", author: "Akada Books Agbowo", cat: "Coursepack Bundle", price: "₦6,800", available: 5, status: "In Stock" }
   ];
 
+  // Ensures exact "₦3,500" format for Google Form dropdown matching
+  function formatNaira(rawPrice) {
+    const digits = String(rawPrice || "").replace(/[^0-9]/g, "");
+    return digits ? "₦" + Number(digits).toLocaleString("en-US") : String(rawPrice || "").trim();
+  }
+
   function renderBooks(list) {
     const grid = document.getElementById("bookGrid");
     grid.innerHTML = "";
     list.forEach(b => {
       const left = Number(b.available ?? b.copiesLeft ?? 5);
       const isOut = left <= 0;
+      const cleanPrice = formatNaira(b.price);
       const statusLabel = b.status || (isOut ? "Out of Stock" : (left <= 2 ? "Limited Stock" : "In Stock"));
       const pillClass = isOut ? "stock-out" : (left <= 2 ? "stock-low" : "stock-ok");
       const copyWord = left === 1 ? "copy" : "copies";
       const pillText = isOut ? "Out of Stock (0 left)" : `${statusLabel} • ${left} ${copyWord} left`;
 
+      // PDCA Fix: Auto-pre-fill the chosen book title & price directly in the 4-field Google Form
+      const formOptionValue = `${String(b.title).trim()} — ${cleanPrice}`;
+      const prefilledFormUrl = `${FORM_PREFILL_BASE}${encodeURIComponent(formOptionValue)}`;
+
       const waMsg = isOut
         ? `Hello Ngozi at Akada Books! "${b.title}" shows Out of Stock on the page. Please notify me when Tunde restocks it.`
-        : `Hello Ngozi at Akada Books! I would like to order "${b.title}" (${b.price}). Please confirm delivery time.`;
+        : `Hello Ngozi at Akada Books! I would like to order "${b.title}" (${cleanPrice}). Please confirm delivery time.`;
       const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
 
       const orderBtn = isOut
         ? `<span class="btn btn-disabled">Out of Stock</span>`
-        : `<a href="${ORDER_FORM_URL}" target="_blank" rel="noopener" class="btn btn-primary">Order via Form</a>`;
+        : `<a href="${prefilledFormUrl}" target="_blank" rel="noopener" class="btn btn-primary">Order This Book</a>`;
 
       const waBtnLabel = isOut ? "Request Restock" : "WhatsApp";
 
@@ -227,7 +239,7 @@
             <div class="book-meta">${b.author}</div>
           </div>
           <div>
-            <div class="book-price">${b.price}</div>
+            <div class="book-price">${cleanPrice}</div>
             <div class="card-actions">
               ${orderBtn}
               <a href="${waLink}" target="_blank" rel="noopener" class="btn btn-wa">${waBtnLabel}</a>
@@ -289,7 +301,7 @@
       const result = await res.json();
       if (result.ok) {
         statusEl.style.color = "#166534";
-       statusEl.textContent = `Thank you, ${name}! Check your email (${contact}) for your confirmation and 1-click unsubscribe link.`;
+        statusEl.textContent = `Thank you, ${name}! Check your email (${contact}) for your confirmation and 1-click unsubscribe link.`;
         e.target.reset();
       } else {
         throw new Error(result.error || "Could not save subscription.");
