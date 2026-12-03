@@ -144,7 +144,7 @@
       <form onsubmit="handleNewsletter(event)">
         <div class="input-group">
           <input type="text" id="nlName" placeholder="Your First Name" required />
-          <input type="tel" id="nlContact" placeholder="WhatsApp Number or Email" required />
+          <input type="email" id="nlContact" placeholder="Your Email Address (for alerts & unsubscribe link)" required />
         </div>
         <label style="display:flex; align-items:flex-start; gap:0.55rem; margin-top:0.85rem; font-size:0.9rem; cursor:pointer;">
           <input type="checkbox" id="nlConsent" required style="margin-top:4px;" />
@@ -284,12 +284,12 @@
       const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ name, contact, consent })
+        body: JSON.stringify({ name, email: contact, consent })
       });
       const result = await res.json();
       if (result.ok) {
         statusEl.style.color = "#166534";
-        statusEl.textContent = `Thank you, ${name}! Your consent has been saved to Akada's subscriber log and our team has been notified. Reply STOP anytime to opt out.`;
+       statusEl.textContent = `Thank you, ${name}! Check your email (${contact}) for your confirmation and 1-click unsubscribe link.`;
         e.target.reset();
       } else {
         throw new Error(result.error || "Could not save subscription.");
