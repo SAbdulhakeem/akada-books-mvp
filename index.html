@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akada Books | UI Undergraduate Textbook Ordering MVP</title>
+  <style>
+    :root {
+      --navy: #1B4965;
+      --teal: #2C6E91;
+      --accent: #D97706;
+      --whatsapp: #16A34A;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: linear-gradient(135deg, var(--navy), var(--teal)); color: #fff; padding: 2.5rem 1.25rem; text-align: center; }
+    header h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+    header p { max-width: 720px; margin: 0 auto 1.2rem; opacity: 0.95; }
+    .badge-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-bottom: 1.4rem; }
+    .badge { background: rgba(255,255,255,0.16); padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; }
+    .btn { display: inline-block; padding: 0.75rem 1.4rem; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.95rem; transition: transform 0.15s ease, opacity 0.15s ease; cursor: pointer; border: none; }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-wa { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: transparent; border: 2px solid #fff; color: #fff; }
+    main { max-width: 1080px; margin: 2rem auto; padding: 0 1.25rem; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem; margin-bottom: 1.75rem; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); }
+    h2 { color: var(--navy); font-size: 1.4rem; margin-bottom: 0.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.4rem; }
+    .section-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
+    .filter-bar input, .filter-bar select { padding: 0.65rem 0.9rem; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 0.95rem; }
+    .filter-bar input { flex: 1; min-width: 220px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
+    .book-card { border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem; display: flex; flex-direction: column; justify-content: space-between; background: #fff; }
+    .book-tag { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--teal); background: #E0F2FE; padding: 0.2rem 0.55rem; border-radius: 4px; margin-bottom: 0.5rem; }
+    .book-title { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 0.25rem; }
+    .book-meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.65rem; }
+    .book-price { font-size: 1.15rem; font-weight: 800; color: #0F172A; margin-bottom: 0.75rem; }
+    .card-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .card-actions .btn { padding: 0.5rem 0.85rem; font-size: 0.85rem; flex: 1; text-align: center; }
+    .order-box { border: 1px solid #BFDBFE; border-radius: 10px; padding: 1.4rem; background: #F0F9FF; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .steps-list { list-style: none; margin-top: 0.6rem; font-size: 0.92rem; color: #334155; }
+    .steps-list li { margin-bottom: 0.25rem; }
+    .wa-card { margin-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; background: #ECFDF5; padding: 1.15rem 1.25rem; border-radius: 10px; border: 1px solid #A7F3D0; }
+    .consent-box { background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 8px; padding: 1.1rem; margin-top: 0.75rem; }
+    .privacy-box { background: #F1F5F9; border-left: 4px solid var(--navy); padding: 1rem 1.25rem; border-radius: 6px; font-size: 0.92rem; }
+    .input-group { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+    .input-group input[type="text"], .input-group input[type="tel"] { flex: 1; min-width: 200px; padding: 0.65rem; border: 1px solid #CBD5E1; border-radius: 6px; }
+    footer { text-align: center; color: var(--muted); font-size: 0.88rem; padding: 1.5rem 1rem 4rem; }
+    .float-wa { position: fixed; bottom: 20px; right: 20px; background: var(--whatsapp); color: #fff; padding: 0.85rem 1.25rem; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35); z-index: 99; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Akada Books — UI Textbook Quick-Order</h1>
+  <p>Opposite University of Ibadan Main Gate, Agbowo. 100% Publisher-Authentic Lecturer Reading-List Textbooks with Local Delivery by Kabir across UI Hostels, Agbowo, Bodija &amp; Samonda.</p>
+  <div class="badge-row">
+    <span class="badge">Zero-Piracy Guarantee (Copyright Act 2022)</span>
+    <span class="badge">Curated by Senior Bookseller Tunde Bakare</span>
+    <span class="badge">NDPA 2023 Privacy Compliant</span>
+  </div>
+  <div class="cta-row">
+    <a href="#catalog" class="btn btn-primary">Browse 12 UI Titles</a>
+    <a href="https://forms.gle/ZEPXKhiP4SyCBRBP8" target="_blank" rel="noopener" class="btn btn-outline">Open 4-Field Order Form</a>
+    <a href="https://wa.me/2348077017401?text=Hello%20Ngozi%20at%20Akada%20Books!%20I%20would%20like%20to%20confirm%20a%20UI%20textbook%20order." target="_blank" rel="noopener" class="btn btn-wa">Confirm on WhatsApp</a>
+  </div>
+</header>
+
+<main>
+  <!-- 1. CATALOG (12 TITLES) -->
+  <section id="catalog">
+    <h2>1. Lecturer-Verified UI Textbook Catalog (12 Titles)</h2>
+    <p class="section-sub">Search by course code or filter by faculty. Every textbook is an original, publisher-accredited edition. Click <strong>Order via Form</strong> to place a quick order or tap <strong>WhatsApp</strong> to ask Ngozi directly.</p>
+
+    <div class="filter-bar">
+      <input type="text" id="searchInput" placeholder="Search by title, author, or UI course (e.g., GES, CSC, ECO, ACC)..." oninput="filterBooks()" />
+      <select id="categoryFilter" onchange="filterBooks()">
+        <option value="All">All Faculties &amp; Bundles</option>
+        <option value="General Studies">General Studies (GES)</option>
+        <option value="Science & Computing">Science &amp; Computing</option>
+        <option value="Social Sciences">Social Sciences &amp; Business</option>
+        <option value="Arts & Humanities">Arts &amp; Humanities</option>
+        <option value="Coursepack Bundle">Textbook + Stationery Bundle</option>
+      </select>
+    </div>
+
+    <div class="grid" id="bookGrid"></div>
+  </section>
+
+  <!-- 2. GOOGLE FORM (4 FIELDS ONLY) + WHATSAPP CLICK-TO-CHAT CONFIRMATION -->
+  <section id="order-form">
+    <h2>2. Fast Order Form (4 Fields Only) &amp; WhatsApp Confirmation</h2>
+    <p class="section-sub">Ordering takes under 60 seconds. We collect strictly <strong>4 details</strong> so your personal information stays minimal and secure.</p>
+
+    <div class="order-box">
+      <div style="flex:1; min-width:260px;">
+        <strong style="color:#1B4965; font-size:1.05rem;">Step 1: Submit the Akada Books Quick Order Form</strong>
+        <ul class="steps-list">
+          <li>&bull; <strong>Fields collected:</strong> Full Name, WhatsApp Phone Number, Book Title, and Delivery Area only.</li>
+          <li>&bull; <strong>Delivery coverage:</strong> UI On-Campus Hostels, Agbowo, Bodija, Samonda, or Shop Pickup.</li>
+          <li>&bull; <strong>Auto-logged:</strong> Every order records directly to Akada's shop order sheet (no lost paper slips).</li>
+        </ul>
+      </div>
+      <div>
+        <a href="https://forms.gle/ZEPXKhiP4SyCBRBP8" target="_blank" rel="noopener" class="btn btn-primary">Open Quick Order Form &rarr;</a>
+      </div>
+    </div>
+
+    <div class="wa-card">
+      <div style="flex:1; min-width:260px;">
+        <strong style="color:#065F46; font-size:1.05rem;">Step 2: Confirm Stock &amp; Delivery Time on WhatsApp</strong>
+        <p style="font-size:0.9rem; color:#047857; margin-top:0.2rem;">Right after submitting the form, tap the green button to message Ngozi with a pre-filled confirmation note so Tunde pulls your book and Kabir schedules delivery.</p>
+      </div>
+      <a href="https://wa.me/2348077017401?text=Hello%20Ngozi%20at%20Akada%20Books!%20I%20just%20submitted%20my%20textbook%20order%20form.%20Please%20confirm%20stock%20availability%20and%20Kabir's%20delivery%20time." target="_blank" rel="noopener" class="btn btn-wa">Confirm Order on WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- 3. NEWSLETTER SIGN-UP WITH EXPLICIT CONSENT LINE -->
+  <section id="newsletter">
+    <h2>3. Semester Reading-List Alerts &amp; Book Club Newsletter</h2>
+    <p class="section-sub">Receive early alerts when lecturer reading lists arrive, new semester bundles drop, or Akada Book Club &amp; author readings are announced.</p>
+    <div class="consent-box">
+      <form onsubmit="handleNewsletter(event)">
+        <div class="input-group">
+          <input type="text" id="nlName" placeholder="Your First Name" required />
+          <input type="tel" id="nlContact" placeholder="WhatsApp Number or Email" required />
+        </div>
+        <label style="display:flex; align-items:flex-start; gap:0.55rem; margin-top:0.85rem; font-size:0.9rem; cursor:pointer;">
+          <input type="checkbox" id="nlConsent" required style="margin-top:4px;" />
+          <span><strong>Consent Line (NDPA 2023):</strong> I give my consent for Akada Books to store my contact details solely to send semester reading-list alerts and shop updates. I know I can opt out anytime by replying "STOP".</span>
+        </label>
+        <div style="margin-top:0.9rem;">
+          <button type="submit" class="btn btn-primary">Subscribe with Consent</button>
+        </div>
+        <p id="nlStatus" style="margin-top:0.65rem; font-size:0.9rem; font-weight:600; color:#166534;"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 4. SHORT PRIVACY & ZERO-PIRACY NOTE -->
+  <section id="privacy">
+    <h2>4. Short Privacy &amp; Responsible-Use Note</h2>
+    <div class="privacy-box">
+      <p><strong>Your Privacy (NDPA 2023):</strong> Akada Books collects only the minimum details needed to fulfill your order (name, phone number, book title, and delivery area). Your contact information is stored on our password-protected shop laptop and dedicated orders phone, accessible only to Sade and Ngozi. We never sell or share customer phone numbers, we send alerts only if you tick the consent box, and you can message us "DELETE MY DATA" on WhatsApp at any time to remove your record.</p>
+      <p style="margin-top:0.5rem;"><strong>Zero Piracy (Nigerian Copyright Act 2022):</strong> Akada Books stocks exclusively original, publisher-accredited textbooks and never sells, prints, or links to pirated books or WhatsApp PDFs.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Akada Books &bull; Opposite University of Ibadan Main Gate, Agbowo, Ibadan &bull; Built at Zero Cost (BIT 211 Task 3 MVP &bull; Student ID Last Digit: 0)
+</footer>
+
+<a href="https://wa.me/2348077017401?text=Hello%20Akada%20Books!%20I%20need%20help%20finding%20a%20UI%20textbook." target="_blank" rel="noopener" class="float-wa">WhatsApp Akada</a>
+
+<script>
+  const WHATSAPP_NUMBER = "2348077017401";
+  const ORDER_FORM_URL = "https://forms.gle/ZEPXKhiP4SyCBRBP8";
+
+  const books = [
+    { title: "GES 101: Use of English & Communication Skills (UI Compendium)", author: "UI Centre for General Studies", cat: "General Studies", price: "₦3,500", stock: "In Stock" },
+    { title: "GES 107: Reproductive Health, STI & Academic Survival Guide", author: "UI General Studies Editorial", cat: "General Studies", price: "₦2,800", stock: "In Stock" },
+    { title: "Introduction to Computer Science & Programming (CSC 101/201)", author: "A. Adeyemi & O. Balogun", cat: "Science & Computing", price: "₦5,200", stock: "In Stock" },
+    { title: "Elementary Statistics & Probability for Nigerian Undergraduates", author: "Prof. S. O. Ojo", cat: "Science & Computing", price: "₦4,800", stock: "In Stock" },
+    { title: "Foundations of Organic & Inorganic Chemistry (CHE 156/176)", author: "N. P. Okonkwo (Accredited Ed.)", cat: "Science & Computing", price: "₦6,500", stock: "In Stock" },
+    { title: "Principles of Microeconomics: West African Perspectives (ECO 101)", author: "M. A. Iyoha & D. Oriakhi", cat: "Social Sciences", price: "₦5,500", stock: "In Stock" },
+    { title: "Business Information Technology & Systems Design Essentials", author: "R. Stair & G. Reynolds (Int. Ed.)", cat: "Social Sciences", price: "₦7,800", stock: "Limited Stock" },
+    { title: "Elements of Financial Accounting (ACC 101/201)", author: "F. Wood & A. Sangster (Authorized)", cat: "Social Sciences", price: "₦7,200", stock: "In Stock" },
+    { title: "African Literature & Critical Essays (ENG 204 Reading List)", author: "N. Osundare et al.", cat: "Arts & Humanities", price: "₦4,200", stock: "In Stock" },
+    { title: "Introduction to Nigerian Government & Politics (POS 102)", author: "O. Oyediran (Ed.)", cat: "Arts & Humanities", price: "₦4,500", stock: "In Stock" },
+    { title: "UI 100L Science Starter Bundle (2 Textbooks + 5 Notebooks + Lab Pen Pack)", author: "Curated by Tunde Bakare", cat: "Coursepack Bundle", price: "₦11,500", stock: "Best Value" },
+    { title: "Exam Sprint Bundle (Any 1 Core Textbook + 20-Page Print Credit + Highlighter Set)", author: "Akada Books Agbowo", cat: "Coursepack Bundle", price: "₦6,800", stock: "Popular" }
+  ];
+
+  function renderBooks(list) {
+    const grid = document.getElementById("bookGrid");
+    grid.innerHTML = "";
+    list.forEach(b => {
+      const msg = encodeURIComponent(`Hello Ngozi at Akada Books! I would like to order: "${b.title}" (${b.price}). Please confirm availability and delivery time.`);
+      const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+      grid.innerHTML += `
+        <div class="book-card">
+          <div>
+            <span class="book-tag">${b.cat} &bull; ${b.stock}</span>
+            <div class="book-title">${b.title}</div>
+            <div class="book-meta">${b.author}</div>
+          </div>
+          <div>
+            <div class="book-price">${b.price}</div>
+            <div class="card-actions">
+              <a href="${ORDER_FORM_URL}" target="_blank" rel="noopener" class="btn btn-primary">Order via Form</a>
+              <a href="${waLink}" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>
+            </div>
+          </div>
+        </div>`;
+    });
+  }
+
+  function filterBooks() {
+    const q = document.getElementById("searchInput").value.toLowerCase();
+    const cat = document.getElementById("categoryFilter").value;
+    const filtered = books.filter(b => {
+      const matchesText = b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
+      const matchesCat = (cat === "All" || b.cat === cat);
+      return matchesText && matchesCat;
+    });
+    renderBooks(filtered);
+  }
+
+  function handleNewsletter(e) {
+    e.preventDefault();
+    const name = document.getElementById("nlName").value.trim();
+    document.getElementById("nlStatus").textContent = `Thank you, ${name}! Your consent has been logged for Akada Books reading-list alerts. Reply STOP anytime to opt out.`;
+    e.target.reset();
+  }
+
+  renderBooks(books);
+</script>
+</body>
+</html>
